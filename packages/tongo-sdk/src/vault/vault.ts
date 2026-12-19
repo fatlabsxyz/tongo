@@ -63,7 +63,7 @@ export class Vault implements IVault {
 
     async vaultConfig(): Promise<VaultConfig> {
         const { vault_address, tongo_class_hash, ERC20, rate, bit_size } =
-            await this.contract.get_vault_setup();
+            await this.contract.get_vault_config();
 
         return {
             vault_address: num.toHex(vault_address),
