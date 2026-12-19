@@ -467,13 +467,15 @@ export class Account implements IAccount {
     }
 
     verifyExPost(expost: ExPost): bigint {
-        const y = expost.inputs.y;
-        if (y != this.publicKey) {
+        const to = expost.inputs.auditorPubKey;
+        if (BigInt(to.x) !== BigInt(this.publicKey.x) || BigInt(to.y) !== BigInt(this.publicKey.y)) {
             throw new Error(
-                `ExPost does not belong to this account: proof targets (${y.x}, ${y.y}), this account is (${this.publicKey.x}, ${this.publicKey.y})`,
+                `ExPost does not belong to this account: proof targets (${to.x}, ${to.y}), this account is (${this.publicKey.x}, ${this.publicKey.y})`,
             );
         }
-        verifyAudit(expost.inputs, expost.proof);
+        if (!verifyAudit(expost.inputs, expost.proof)) {
+            throw new Error("ExPost proof does not verify");
+        }
         const amount = this.decryptCipherBalance({
             L: starkPointToProjectivePoint(expost.inputs.auditedBalance.L),
             R: starkPointToProjectivePoint(expost.inputs.auditedBalance.R),

@@ -125,7 +125,7 @@ export function proveAudit(
  * @returns {boolean} True if the proof is valid, false otherwise
  */
 export function verifyAudit(inputs: InputsAudit, proof: ProofOfAudit): boolean {
-    const c = compute_challenge(AUDIT_CAIRO_STRING, [proof.Ax, proof.AL0, proof.AL1, proof.AR1]);
+    const c = compute_challenge(prefixAudit(inputs), [proof.Ax, proof.AL0, proof.AL1, proof.AR1]);
     const L0 = starkPointToProjectivePoint(inputs.storedBalance.L);
     const R0 = starkPointToProjectivePoint(inputs.storedBalance.R);
     const L_audit = starkPointToProjectivePoint(inputs.auditedBalance.L);
